@@ -85,13 +85,13 @@ El archivo [`power-bi/Fondo_Nacional_de_Salud_2018-2025.pbix`](power-bi/) se abr
 
 ## Cómo reproducirlo
 
-1. Descarga las bases de beneficiarios 2018-2025 desde el portal de [Datos Abiertos de FONASA](https://datosabiertos.fonasa.cl/dimensiones-beneficiarios/) y deja los CSV en una carpeta `base-beneficiarios-data/`, con nombres `beneficiarios_fonasa_<año>.csv`.
+1. Descarga las bases de beneficiarios 2018-2025 desde el portal de [Datos Abiertos de FONASA](https://datosabiertos.fonasa.cl/dimensiones-beneficiarios/) y deja los CSV en `~/Datos/fonasa/base-beneficiarios-data/` (en Windows, `C:\Users\<usuario>\Datos\fonasa\base-beneficiarios-data\`), con nombres `beneficiarios_fonasa_<año>.csv`. Los datos se guardan fuera del proyecto por su tamaño (~23 GB).
 2. Crea un entorno virtual e instala las dependencias:
    ```bash
    python -m venv .venv
    pip install -r requirements.txt
    ```
-3. Ajusta la ruta de la carpeta del proyecto al inicio de cada notebook (están escritas como rutas absolutas de Windows).
+3. Si guardas los datos en otro lugar, ajusta la variable `DATOS` al inicio de cada notebook. Las carpetas intermedias (`base-beneficiarios-data-renombrada/`, `base-beneficiarios-limpia/`) se crean ahí mismo, y la tabla final se guarda en `power-bi/` dentro del proyecto.
 4. Ejecuta los notebooks en orden: 01, 02 y 03.
 5. Abre el `.pbix` y, si cambiaste la ubicación, actualiza la ruta del origen de datos a `power-bi/fonasa_beneficiarios_agregado.parquet`.
 
